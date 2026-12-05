@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Merry Christmas · 3D 打铁花流光圣诞树</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>Merry Christmas</title>
+  <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+  <link href="https://fonts.loli.net/css2?family=Great+Vibes&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
   <style>
     * {
@@ -58,6 +58,16 @@
       display: block;
       width: 100%;
       height: 100%;
+    }
+
+    #fireworkCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      display: block;
+      pointer-events: none;
     }
 
     /* 顶部八音盒音乐开关 */
@@ -158,7 +168,7 @@
     }
 
     .swipe-hand-track {
-      font-family: "Ma Shan Zheng", "Kaiti SC", "STKaiti", "KaiTi", "DFKai-SB", "Noto Serif SC", serif;
+      font-family: "Ma Shan Zheng", "STXingkai", "华文行楷", "STKaiti", "华文楷体", "Kaiti SC", "KaiTi", "楷体", "DFKai-SB", "Noto Serif SC", serif;
       color: #ffe8ad;
       font-size: 22px;
       font-weight: 400;
@@ -205,7 +215,7 @@
 
     .cinema-main {
       display: inline-block;
-      font-family: "Great Vibes", "Snell Roundhand", "Brush Script MT", "Apple Chancery", Georgia, cursive;
+      font-family: "Great Vibes", "Segoe Script", "Lucida Handwriting", "Snell Roundhand", "Brush Script MT", "Apple Chancery", "Savoye LET", Georgia, cursive;
       font-size: clamp(2.4rem, 5.6vw, 4.1rem);
       font-weight: 400;
       letter-spacing: 0.05em;
@@ -238,7 +248,7 @@
     .cinema-sub {
       margin-top: 4px;
       min-height: 1.5em;
-      font-family: "Ma Shan Zheng", "Kaiti SC", "STKaiti", "KaiTi", "Noto Serif SC", serif;
+      font-family: "Ma Shan Zheng", "STXingkai", "华文行楷", "STKaiti", "华文楷体", "Kaiti SC", "KaiTi", "楷体", "DFKai-SB", "Noto Serif SC", serif;
       font-size: clamp(1.05rem, 2.2vw, 1.38rem);
       letter-spacing: 0.18em;
       color: rgba(240, 253, 250, 0.95);
@@ -293,14 +303,14 @@
       background: linear-gradient(90deg, rgba(229, 57, 53, 0.28), rgba(255, 179, 0, 0.22));
       border: 1px solid rgba(255, 214, 130, 0.42);
       color: #ffebb8;
-      font-family: "Great Vibes", "Snell Roundhand", "Brush Script MT", cursive;
+      font-family: "Great Vibes", "Segoe Script", "Lucida Handwriting", "Snell Roundhand", "Brush Script MT", "Apple Chancery", cursive;
       font-size: 1.18rem;
       font-weight: 400;
       letter-spacing: 0.8px;
     }
 
     .to-name {
-      font-family: "Ma Shan Zheng", "Kaiti SC", "STKaiti", "KaiTi", "Noto Serif SC", serif;
+      font-family: "Ma Shan Zheng", "STXingkai", "华文行楷", "STKaiti", "华文楷体", "Kaiti SC", "KaiTi", "楷体", "DFKai-SB", "Noto Serif SC", serif;
       font-size: 1.85rem;
       font-weight: 400;
       color: #ffe29e;
@@ -311,7 +321,7 @@
     }
 
     .message {
-      font-family: "Ma Shan Zheng", "Kaiti SC", "STKaiti", "KaiTi", "Noto Serif SC", serif;
+      font-family: "Ma Shan Zheng", "STXingkai", "华文行楷", "STKaiti", "华文楷体", "Kaiti SC", "KaiTi", "楷体", "DFKai-SB", "Noto Serif SC", serif;
       font-size: 1.24rem;
       line-height: 1.9;
       letter-spacing: 1px;
@@ -328,7 +338,7 @@
     }
 
     .from-name {
-      font-family: "Ma Shan Zheng", "Kaiti SC", "STKaiti", "KaiTi", "Noto Serif SC", serif;
+      font-family: "Ma Shan Zheng", "STXingkai", "华文行楷", "STKaiti", "华文楷体", "Kaiti SC", "KaiTi", "楷体", "DFKai-SB", "Noto Serif SC", serif;
       font-size: 1.28rem;
       text-align: right;
       color: #ffe29e;
@@ -483,12 +493,248 @@
         font-size: 11px;
       }
     }
+
+    /* 底部极简自定义设置入口 */
+    .settings-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 16px;
+      z-index: 35;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 224, 150, 0.30);
+      background: rgba(10, 16, 30, 0.50);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: rgba(255, 236, 184, 0.85);
+      font-size: 12px;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .settings-btn:hover {
+      background: rgba(255, 224, 150, 0.16);
+      border-color: rgba(255, 214, 102, 0.72);
+      color: #fff4d2;
+      transform: translateY(-1px);
+    }
+
+    /* 自定义设置弹窗遮罩与面板 */
+    .settings-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(4, 8, 18, 0.66);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .settings-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .settings-panel {
+      width: min(92vw, 430px);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px 22px 20px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(22, 34, 58, 0.94) 0%, rgba(9, 14, 28, 0.96) 100%);
+      border: 1px solid rgba(255, 220, 130, 0.38);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 236, 179, 0.22);
+      color: #f8fafc;
+      transform: translateY(14px) scale(0.96);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: default;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .settings-modal.open .settings-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .settings-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .settings-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #ffe3a3;
+      letter-spacing: 0.8px;
+    }
+
+    .settings-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .settings-close:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      letter-spacing: 0.5px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(6, 11, 22, 0.65);
+      color: #f8fafc;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .form-textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: rgba(255, 214, 102, 0.72);
+      box-shadow: 0 0 0 3px rgba(255, 214, 102, 0.16);
+    }
+
+    .link-preview-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px dashed rgba(94, 234, 212, 0.42);
+      font-size: 12px;
+      color: #a7f3d0;
+      word-break: break-all;
+      line-height: 1.5;
+      user-select: all;
+      -webkit-user-select: all;
+    }
+
+    .link-preview-box.visible {
+      display: block;
+    }
+
+    .settings-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-primary-gold,
+    .btn-secondary-glass {
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+
+    .btn-primary-gold {
+      border: 1px solid rgba(255, 224, 130, 0.6);
+      background: linear-gradient(135deg, #e53935 0%, #ef6c00 100%);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(229, 57, 53, 0.35);
+    }
+
+    .btn-secondary-glass {
+      border: 1px solid rgba(94, 234, 212, 0.45);
+      background: rgba(15, 35, 58, 0.7);
+      color: #d1fae5;
+    }
+
+    .btn-primary-gold:hover,
+    .btn-secondary-glass:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary-gold:active,
+    .btn-secondary-glass:active {
+      transform: scale(0.97);
+    }
+
+    /* 页内轻提示 Toast */
+    .toast-msg {
+      position: fixed;
+      left: 50%;
+      bottom: 66px;
+      transform: translate(-50%, 16px);
+      z-index: 80;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(12, 22, 42, 0.92);
+      border: 1px solid rgba(255, 214, 102, 0.5);
+      color: #ffebb8;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
   </style>
 </head>
 <body>
 
   <div id="sceneStage" class="scene-stage">
     <div id="webglMount"></div>
+    <canvas id="fireworkCanvas"></canvas>
   </div>
 
   <div id="webglFallback" class="webgl-fallback">
@@ -523,6 +769,40 @@
     </section>
   </main>
 
+  <!-- 底部自定义设置入口 -->
+  <button id="settingsBtn" class="settings-btn" type="button" aria-label="打开自定义设置">
+    <span>⚙️</span><span>自定义设置</span>
+  </button>
+
+  <!-- 自定义祝福与专属链接生成面板 -->
+  <div id="settingsModal" class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="settings-panel">
+      <div class="settings-header">
+        <div id="settingsTitle" class="settings-title">🎄 自定义专属圣诞祝福</div>
+        <button id="settingsCloseBtn" class="settings-close" type="button" aria-label="关闭设置">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inputTo">对方名字 / 称呼</label>
+        <input id="inputTo" class="form-input" type="text" maxlength="30" placeholder="例如：亲爱的小明">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inputMsg">祝福内容（支持换行）</label>
+        <textarea id="inputMsg" class="form-textarea" maxlength="240" placeholder="写下你想送给 TA 的圣诞祝福..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inputFrom">你的署名</label>
+        <input id="inputFrom" class="form-input" type="text" maxlength="30" placeholder="例如：你的好友">
+      </div>
+      <div id="generatedUrlBox" class="link-preview-box" title="生成的专属祝福链接"></div>
+      <div class="settings-actions">
+        <button id="applySettingsBtn" class="btn-secondary-glass" type="button">✨ 应用预览</button>
+        <button id="copyLinkBtn" class="btn-primary-gold" type="button">🔗 复制专属链接</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     /* ================================================================
@@ -533,8 +813,41 @@
       to: '亲爱的朋友',
       subtitle: '致亲爱的朋友 · 愿火树银花与星河常伴左右',
       message: '愿你的圣诞充满温馨与欢笑，\n冬日有极光与暖阳，岁末有烟花与惊喜，\n所有美好与好运都不期而遇！✨🎄',
-      from: '—— 你的好友'
+      from: '—— 你的好友',
+      // 若要在 GitHub Pages / Cloudflare Pages 播放本地 Taylor Swift 圣诞伴奏（如 Christmas Tree Farm 伴奏），
+      // 将 mp3 文件放到与 index.html 同目录，并把文件名填到下方，例如 './christmas-tree-farm-instrumental.mp3'；
+      // 留空时自动播放内置 G 大调暖冬圣诞八音盒 + 钢片琴和弦伴奏。
+      audioUrl: ''
     };
+
+    function formatFromName(rawFrom) {
+      const clean = (rawFrom || '').trim();
+      if (!clean) return '—— 你的好友';
+      return clean.startsWith('——') || clean.startsWith('—') ? clean : ('—— ' + clean);
+    }
+
+    function applyConfigValues(toVal, msgVal, fromVal) {
+      const cleanTo = (toVal || '').trim() || '亲爱的朋友';
+      const cleanMsg = (msgVal || '').trim() || '愿你的圣诞充满温馨与欢笑，\n冬日有极光与暖阳，岁末有烟花与惊喜，\n所有美好与好运都不期而遇！✨🎄';
+      const cleanFrom = formatFromName(fromVal);
+      BLESSING_CONFIG.to = cleanTo;
+      BLESSING_CONFIG.subtitle = '致' + cleanTo + ' · 愿火树银花与星河常伴左右';
+      BLESSING_CONFIG.message = cleanMsg;
+      BLESSING_CONFIG.from = cleanFrom;
+    }
+
+    // 读取专属分享链接中的 URL 参数（?to=...&msg=...&from=...）
+    (function hydrateFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qTo = params.get('to');
+        const qMsg = params.get('msg');
+        const qFrom = params.get('from');
+        if (qTo || qMsg || qFrom) {
+          applyConfigValues(qTo || BLESSING_CONFIG.to, qMsg || BLESSING_CONFIG.message, qFrom || BLESSING_CONFIG.from);
+        }
+      } catch (_) {}
+    })();
 
     const toFieldEl = document.getElementById('toField');
     const cinemaSubEl = document.getElementById('cinemaSub');
@@ -599,70 +912,89 @@
     }
 
     /* ================================================================
-     * 1. Web Audio API 八音盒持续循环播放器（零外部音频依赖）
+     * 1. 双模圣诞伴奏播放器：
+     *    - 若配置了 BLESSING_CONFIG.audioUrl（本地 mp3 伴奏），优先循环播放该伴奏；
+     *    - 默认零依赖内置 G 大调暖冬圣诞钢片琴/八音盒和弦伴奏（致敬流行暖冬圣诞曲风）。
      * ================================================================ */
     let audioCtx = null;
+    let bgmAudioEl = null;
+    let usingCustomAudio = false;
     let isPlaying = false;
     let userMuted = false;
     let noteTimer = null;
-    let noteIndex = 0;
+    let stepIndex = 0;
 
     const musicToggleBtn = document.getElementById('musicToggle');
     const audioHint = document.getElementById('audioHint');
 
+    // G 大调暖冬圣诞音阶频率表（涵盖温暖和弦低音 + 晶莹八音盒高音）
     const NOTES = {
-      'G4': 392.00, 'A4': 440.00, 'B4': 493.88,
-      'C5': 523.25, 'D5': 587.33, 'E5': 659.25, 'F5': 698.46,
-      'G5': 783.99, 'A5': 880.00, 'B5': 987.77, 'C6': 1046.50
+      'G3': 196.00, 'A3': 220.00, 'B3': 246.94,
+      'C4': 261.63, 'D4': 293.66, 'E4': 329.63, 'F#4': 369.99, 'G4': 392.00, 'A4': 440.00, 'B4': 493.88,
+      'C5': 523.25, 'D5': 587.33, 'E5': 659.25, 'F#5': 739.99, 'G5': 783.99, 'A5': 880.00, 'B5': 987.77, 'C6': 1046.50, 'D6': 1174.66
     };
 
-    const MELODY = [
-      ['E5', 1], ['E5', 1], ['E5', 2],
-      ['E5', 1], ['E5', 1], ['E5', 2],
-      ['E5', 1], ['G5', 1], ['C5', 1.5], ['D5', 0.5], ['E5', 4],
-      ['F5', 1], ['F5', 1], ['F5', 1.5], ['F5', 0.5],
-      ['F5', 1], ['E5', 1], ['E5', 1], ['E5', 0.5], ['E5', 0.5],
-      ['E5', 1], ['D5', 1], ['D5', 1], ['E5', 1], ['D5', 2], ['G5', 2],
-      ['E5', 1], ['E5', 1], ['E5', 2],
-      ['E5', 1], ['E5', 1], ['E5', 2],
-      ['E5', 1], ['G5', 1], ['C5', 1.5], ['D5', 0.5], ['E5', 4],
-      ['F5', 1], ['F5', 1], ['F5', 1.5], ['F5', 0.5],
-      ['F5', 1], ['E5', 1], ['E5', 1], ['E5', 0.5], ['E5', 0.5],
-      ['G5', 1], ['G5', 1], ['F5', 1], ['D5', 1], ['C5', 4]
+    // 温暖梦幻的 G - Em - C - D 暖冬流行圣诞和弦与八音盒伴奏循环 [主音, 和弦低音数组, 拍数]
+    const HOLIDAY_SCORE = [
+      // Bar 1: G major (梦幻雪夜起手)
+      ['D5', ['G3', 'B3', 'D4'], 1], ['B5', null, 1], ['A5', null, 1], ['G5', ['G4'], 1],
+      ['D5', null, 1], ['G5', ['B3', 'D4'], 1], ['A5', null, 1], ['B5', null, 1],
+      // Bar 2: Em7 (温柔怀旧感)
+      ['B5', ['E4', 'G4', 'B4'], 1.5], ['A5', null, 0.5], ['G5', null, 1], ['E5', ['B3'], 1],
+      ['G5', null, 1], ['A5', ['E4', 'G4'], 1], ['B5', null, 1], ['A5', null, 1],
+      // Bar 3: Cmaj7 (圣诞灯火温暖点亮)
+      ['G5', ['C4', 'E4', 'G4'], 1], ['E5', null, 1], ['G5', null, 1], ['C6', ['E4'], 1],
+      ['B5', null, 1], ['A5', ['C4', 'G4'], 1], ['G5', null, 1], ['E5', null, 1],
+      // Bar 4: Dsus4 -> D (轻快回环过渡)
+      ['A5', ['D4', 'F#4', 'A4'], 1.5], ['G5', null, 0.5], ['F#5', null, 1], ['D5', ['A3'], 1],
+      ['E5', null, 1], ['F#5', ['D4', 'A4'], 1], ['A5', null, 2],
+      // Bar 5: G major (副歌欢快跳跃)
+      ['B5', ['G3', 'B3', 'D4'], 1], ['B5', null, 0.5], ['D6', null, 0.5], ['B5', ['G4'], 1], ['A5', null, 1],
+      ['G5', null, 1], ['D5', ['B3', 'D4'], 1], ['G5', null, 1], ['B5', null, 1],
+      // Bar 6: Em7
+      ['A5', ['E4', 'G4', 'B4'], 1], ['G5', null, 1], ['E5', null, 1], ['G5', ['B3'], 1],
+      ['B5', null, 1], ['A5', ['E4', 'G4'], 1], ['G5', null, 2],
+      // Bar 7: Cmaj7
+      ['E5', ['C4', 'E4', 'G4'], 1], ['G5', null, 1], ['C6', null, 1.5], ['B5', ['E4'], 0.5],
+      ['A5', null, 1], ['G5', ['C4', 'E4'], 1], ['E5', null, 1], ['G5', null, 1],
+      // Bar 8: D -> G 温柔落幕并无缝循环
+      ['A5', ['D4', 'F#4', 'A4'], 1.5], ['B5', null, 0.5], ['A5', null, 1], ['F#5', ['D4'], 1],
+      ['G5', ['G3', 'B3', 'D4'], 4]
     ];
 
-    function playMusicBoxNote(freq, duration) {
+    function playCelestaTone(freq, duration, volume = 0.20, isChord = false) {
       if (!audioCtx || audioCtx.state !== 'running') return;
       const now = audioCtx.currentTime;
 
-      const mainOsc = audioCtx.createOscillator();
-      const mainGain = audioCtx.createGain();
-      mainOsc.type = 'sine';
-      mainOsc.frequency.setValueAtTime(freq, now);
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = isChord ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq, now);
 
-      const overtoneOsc = audioCtx.createOscillator();
-      const overtoneGain = audioCtx.createGain();
-      overtoneOsc.type = 'triangle';
-      overtoneOsc.frequency.setValueAtTime(freq * 2, now);
+      gain.gain.setValueAtTime(0.0008, now);
+      gain.gain.linearRampToValueAtTime(volume, now + (isChord ? 0.04 : 0.012));
+      gain.gain.exponentialRampToValueAtTime(0.0006, now + Math.max(duration * (isChord ? 1.9 : 1.5), isChord ? 1.1 : 0.6));
 
-      mainGain.gain.setValueAtTime(0.001, now);
-      mainGain.gain.linearRampToValueAtTime(0.24, now + 0.012);
-      mainGain.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(duration * 1.45, 0.55));
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const stopT = now + Math.max(duration * 2.0, 1.2);
+      osc.start(now);
+      osc.stop(stopT);
 
-      overtoneGain.gain.setValueAtTime(0.001, now);
-      overtoneGain.gain.linearRampToValueAtTime(0.055, now + 0.008);
-      overtoneGain.gain.exponentialRampToValueAtTime(0.0005, now + Math.max(duration * 0.7, 0.28));
-
-      mainOsc.connect(mainGain);
-      overtoneOsc.connect(overtoneGain);
-      mainGain.connect(audioCtx.destination);
-      overtoneGain.connect(audioCtx.destination);
-
-      const stopTime = now + Math.max(duration * 1.5, 0.6);
-      mainOsc.start(now);
-      overtoneOsc.start(now);
-      mainOsc.stop(stopTime);
-      overtoneOsc.stop(stopTime);
+      // 主旋律叠一层晶莹钢片琴泛音
+      if (!isChord) {
+        const over = audioCtx.createOscillator();
+        const oGain = audioCtx.createGain();
+        over.type = 'sine';
+        over.frequency.setValueAtTime(freq * 2, now);
+        oGain.gain.setValueAtTime(0.0005, now);
+        oGain.gain.linearRampToValueAtTime(volume * 0.24, now + 0.008);
+        oGain.gain.exponentialRampToValueAtTime(0.0004, now + Math.max(duration * 0.7, 0.3));
+        over.connect(oGain);
+        oGain.connect(audioCtx.destination);
+        over.start(now);
+        over.stop(now + Math.max(duration * 0.8, 0.35));
+      }
     }
 
     function updateMusicUI() {
@@ -680,18 +1012,52 @@
     }
 
     function scheduleNextNote() {
-      if (!isPlaying) return;
-      const tempoMs = 235;
-      const [note, beats] = MELODY[noteIndex];
-      const freq = NOTES[note];
+      if (!isPlaying || usingCustomAudio) return;
+      const tempoMs = 285;
+      const [melodyNote, chordNotes, beats] = HOLIDAY_SCORE[stepIndex];
       const durSec = (beats * tempoMs) / 1000;
-      if (freq) playMusicBoxNote(freq, durSec);
-      noteIndex = (noteIndex + 1) % MELODY.length;
+
+      if (melodyNote && NOTES[melodyNote]) {
+        playCelestaTone(NOTES[melodyNote], durSec, 0.19, false);
+      }
+      if (chordNotes && chordNotes.length) {
+        chordNotes.forEach((cn) => {
+          if (NOTES[cn]) playCelestaTone(NOTES[cn], durSec * 1.4, 0.048, true);
+        });
+      }
+
+      stepIndex = (stepIndex + 1) % HOLIDAY_SCORE.length;
       noteTimer = setTimeout(scheduleNextNote, beats * tempoMs);
+    }
+
+    function initCustomAudioIfConfigured() {
+      const url = (BLESSING_CONFIG.audioUrl || '').trim();
+      if (!url) return false;
+      if (!bgmAudioEl) {
+        bgmAudioEl = new Audio(url);
+        bgmAudioEl.loop = true;
+        bgmAudioEl.volume = 0.72;
+        bgmAudioEl.addEventListener('error', () => {
+          // 若本地伴奏文件缺失，自动无缝回退到内置暖冬圣诞和弦伴奏
+          usingCustomAudio = false;
+          bgmAudioEl = null;
+          if (!userMuted) unlockAndPlayMusic();
+        });
+      }
+      return true;
     }
 
     function startMusicLoop() {
       if (isPlaying) return;
+      if (initCustomAudioIfConfigured() && bgmAudioEl) {
+        bgmAudioEl.play().then(() => {
+          usingCustomAudio = true;
+          isPlaying = true;
+          updateMusicUI();
+        }).catch(() => {});
+        return;
+      }
+
       if (!audioCtx) {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return;
@@ -704,8 +1070,6 @@
           clearTimeout(noteTimer);
           scheduleNextNote();
           updateMusicUI();
-        } else {
-          // 保持初始界面极简，不显示额外文字提示
         }
       };
       if (audioCtx.state === 'suspended') {
@@ -717,6 +1081,9 @@
 
     function stopMusicLoop() {
       isPlaying = false;
+      if (bgmAudioEl) {
+        try { bgmAudioEl.pause(); } catch (_) {}
+      }
       clearTimeout(noteTimer);
       noteTimer = null;
       updateMusicUI();
@@ -724,6 +1091,17 @@
 
     function unlockAndPlayMusic() {
       if (userMuted) return;
+      if (initCustomAudioIfConfigured() && bgmAudioEl) {
+        if (!isPlaying) {
+          bgmAudioEl.play().then(() => {
+            usingCustomAudio = true;
+            isPlaying = true;
+            updateMusicUI();
+          }).catch(() => {});
+        }
+        return;
+      }
+
       if (!audioCtx) {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return;
@@ -881,7 +1259,7 @@
           snowPos[i * 3] = (Math.random() - 0.5) * 30;
           snowPos[i * 3 + 1] = (Math.random() - 0.5) * 19;
           snowPos[i * 3 + 2] = (Math.random() - 0.5) * 20;
-          snowSpeed[i] = 0.014 + Math.random() * 0.026;
+          snowSpeed[i] = 0.0055 + Math.random() * 0.0095;
           snowSize[i] = 2.0 + Math.random() * 3.4;
           snowTier[i] = i < 520 ? 0.0 : 1.0;
         }
@@ -1789,8 +2167,8 @@
         }
 
         const peakRings = [
-          { sprite: createShockRingSprite(0xffe58f), active: false, t: 0, maxScale: 13.5, speed: 0.022 },
-          { sprite: createShockRingSprite(0x7ec8ff), active: false, t: 0, maxScale: 16.5, speed: 0.017 }
+          { sprite: createShockRingSprite(0xffe58f), active: false, t: 0, maxScale: 13.5, speed: 0.015 },
+          { sprite: createShockRingSprite(0x7ec8ff), active: false, t: 0, maxScale: 16.5, speed: 0.012 }
         ];
 
         function triggerPeakRings(x, y, z, scaleBoost = 1.0) {
@@ -1910,9 +2288,9 @@
               vx, vy, vz,
               col,
               3.2 + Math.random() * 3.8,
-              0.0054,
-              0.990,
-              0.0036 + Math.random() * 0.0032, // 寿命更长，确保落到地面并铺满闪烁一地
+              0.0036,
+              0.992,
+              0.0024 + Math.random() * 0.0024, // 更舒缓的打铁花余辉坠落并铺满闪烁一地
               1
             );
           }
@@ -1978,7 +2356,7 @@
 
         let autoSpinDir = 1;
         let treeAngularVel = 0;
-        const AUTO_SPIN_SPEED = 0.0085;
+        const AUTO_SPIN_SPEED = 0.0052;
 
         let targetTreeX = 0;
         let targetTreeY = 0;
@@ -2021,20 +2399,183 @@
           clearInterval(ambientTimer);
         }
 
+        /* ---------- J0. 经典初版带上升尾迹与柔和拖尾的绚丽烟花系统 ---------- */
+        const fwCanvas = document.getElementById('fireworkCanvas');
+        const fwCtx = fwCanvas.getContext('2d');
+        let fwWidth = 0;
+        let fwHeight = 0;
+        const fwRockets = [];
+        const fwSparks = [];
+        const CLASSIC_FW_PALETTES = [
+          ['#ffd166', '#fff3b0', '#ff9f1c'],
+          ['#ff595e', '#ff928b', '#ffd166'],
+          ['#4cc9f0', '#90e0ef', '#ffffff'],
+          ['#52b788', '#95d5b2', '#ffd166'],
+          ['#ff8fab', '#ffc2d1', '#ffe5ec'],
+          ['#c77dff', '#e0aaff', '#ffd166']
+        ];
+
+        function resizeFireworkCanvas() {
+          const fwDpr = Math.min(window.devicePixelRatio || 1, 2);
+          fwWidth = window.innerWidth;
+          fwHeight = window.innerHeight;
+          fwCanvas.width = Math.floor(fwWidth * fwDpr);
+          fwCanvas.height = Math.floor(fwHeight * fwDpr);
+          fwCtx.setTransform(fwDpr, 0, 0, fwDpr, 0, 0);
+        }
+        resizeFireworkCanvas();
+
+        function createClassicBurst(x, y, power = 1.0) {
+          const palette = CLASSIC_FW_PALETTES[Math.floor(Math.random() * CLASSIC_FW_PALETTES.length)];
+          const count = Math.floor((74 + Math.random() * 38) * power);
+          const isRing = Math.random() < 0.28;
+
+          for (let i = 0; i < count; i++) {
+            const angle = isRing
+              ? (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.08
+              : Math.random() * Math.PI * 2;
+            const speed = isRing
+              ? (3.2 + Math.random() * 1.1) * power
+              : (1.5 + Math.random() * 5.2) * power;
+            const color = palette[Math.floor(Math.random() * palette.length)];
+
+            fwSparks.push({
+              x, y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              color,
+              size: Math.random() * 2.3 + 1.2,
+              alpha: 1,
+              decay: 0.0115 + Math.random() * 0.011,
+              gravity: 0.048,
+              drag: 0.972,
+              twinkle: Math.random() < 0.48,
+              trail: []
+            });
+          }
+
+          for (let i = 0; i < 16; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 1.9;
+            fwSparks.push({
+              x, y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              color: '#ffffff',
+              size: 2.2,
+              alpha: 1,
+              decay: 0.032,
+              gravity: 0.02,
+              drag: 0.95,
+              twinkle: false,
+              trail: []
+            });
+          }
+        }
+
+        function launchClassicRocket(targetX, targetY, power = 1.0) {
+          const startX = targetX + (Math.random() - 0.5) * 110;
+          const startY = fwHeight + 10;
+          const palette = CLASSIC_FW_PALETTES[Math.floor(Math.random() * CLASSIC_FW_PALETTES.length)];
+          const dx = targetX - startX;
+          const dy = targetY - startY;
+          const frames = 26 + Math.random() * 14;
+          fwRockets.push({
+            x: startX, y: startY,
+            vx: dx / frames, vy: dy / frames,
+            targetY,
+            color: palette[0],
+            power,
+            trail: []
+          });
+        }
+
+        function renderClassicFireworks() {
+          fwCtx.clearRect(0, 0, fwWidth, fwHeight);
+
+          for (let i = fwRockets.length - 1; i >= 0; i--) {
+            const r = fwRockets[i];
+            r.trail.push({ x: r.x, y: r.y });
+            if (r.trail.length > 9) r.trail.shift();
+            r.x += r.vx;
+            r.y += r.vy;
+
+            for (let t = 0; t < r.trail.length; t++) {
+              const pt = r.trail[t];
+              const ratio = (t + 1) / r.trail.length;
+              fwCtx.fillStyle = r.color;
+              fwCtx.globalAlpha = ratio * 0.82;
+              fwCtx.beginPath();
+              fwCtx.arc(pt.x, pt.y, 2.4 * ratio, 0, Math.PI * 2);
+              fwCtx.fill();
+            }
+            fwCtx.globalAlpha = 1;
+
+            if (r.y <= r.targetY) {
+              createClassicBurst(r.x, r.y, r.power);
+              fwRockets.splice(i, 1);
+            }
+          }
+
+          fwCtx.save();
+          fwCtx.globalCompositeOperation = 'lighter';
+          for (let i = fwSparks.length - 1; i >= 0; i--) {
+            const sp = fwSparks[i];
+            sp.trail.push({ x: sp.x, y: sp.y });
+            if (sp.trail.length > 6) sp.trail.shift();
+
+            sp.vx *= sp.drag;
+            sp.vy *= sp.drag;
+            sp.vy += sp.gravity;
+            sp.x += sp.vx;
+            sp.y += sp.vy;
+            sp.alpha -= sp.decay;
+
+            if (sp.alpha <= 0.02) {
+              fwSparks.splice(i, 1);
+              continue;
+            }
+
+            const flicker = sp.twinkle ? (0.55 + Math.random() * 0.45) : 1;
+            const baseAlpha = Math.max(0, sp.alpha * flicker);
+
+            if (sp.trail.length > 1) {
+              fwCtx.beginPath();
+              fwCtx.moveTo(sp.trail[0].x, sp.trail[0].y);
+              for (let t = 1; t < sp.trail.length; t++) {
+                fwCtx.lineTo(sp.trail[t].x, sp.trail[t].y);
+              }
+              fwCtx.strokeStyle = sp.color;
+              fwCtx.lineWidth = Math.max(0.9, sp.size * 0.8);
+              fwCtx.globalAlpha = baseAlpha * 0.52;
+              fwCtx.stroke();
+            }
+
+            fwCtx.globalAlpha = baseAlpha;
+            fwCtx.fillStyle = sp.color;
+            fwCtx.beginPath();
+            fwCtx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+            fwCtx.fill();
+          }
+          fwCtx.restore();
+          fwCtx.globalAlpha = 1;
+        }
+
         function launchFireworkShow() {
-          const shots = [
-            { d: 0,    x: -4.4, y: 3.1, z: -3.2, p: 1.12 },
-            { d: 180,  x: 4.4,  y: 3.3, z: -3.2, p: 1.12 },
-            { d: 440,  x: 0.0,  y: 4.6, z: -4.2, p: 1.22 },
-            { d: 800,  x: -5.2, y: 2.2, z: -2.8, p: 1.05 },
-            { d: 1100, x: 5.0,  y: 2.4, z: -2.8, p: 1.06 },
-            { d: 1460, x: -2.4, y: 4.0, z: -3.6, p: 1.15 },
-            { d: 1800, x: 2.5,  y: 3.8, z: -3.6, p: 1.15 }
+          const waves = [
+            { d: 0,    x: fwWidth * 0.24, y: fwHeight * 0.24, p: 1.10, instant: true },
+            { d: 140,  x: fwWidth * 0.76, y: fwHeight * 0.22, p: 1.10, instant: true },
+            { d: 320,  x: fwWidth * 0.50, y: fwHeight * 0.17, p: 1.24, instant: false },
+            { d: 620,  x: fwWidth * 0.20, y: fwHeight * 0.30, p: 1.02, instant: false },
+            { d: 900,  x: fwWidth * 0.80, y: fwHeight * 0.28, p: 1.05, instant: false },
+            { d: 1240, x: fwWidth * 0.38, y: fwHeight * 0.20, p: 1.15, instant: false },
+            { d: 1580, x: fwWidth * 0.64, y: fwHeight * 0.22, p: 1.15, instant: false }
           ];
-          shots.forEach((s) => {
+          waves.forEach((w) => {
             scheduledTimers.push(setTimeout(() => {
-              emit3DFirework(s.x, s.y, s.z, s.p);
-            }, s.d));
+              if (w.instant) createClassicBurst(w.x, w.y, w.p);
+              else launchClassicRocket(w.x, w.y, w.p);
+            }, w.d));
           });
         }
 
@@ -2042,11 +2583,10 @@
           clearInterval(ambientTimer);
           ambientTimer = setInterval(() => {
             if (document.hidden) return;
-            const rx = (Math.random() - 0.5) * 11.5;
-            const ry = 1.8 + Math.random() * 3.4;
-            const rz = -2.5 - Math.random() * 4.5;
-            emit3DFirework(rx, ry, rz, 0.90);
-          }, 2400);
+            const rx = fwWidth * (0.14 + Math.random() * 0.72);
+            const ry = fwHeight * (0.12 + Math.random() * 0.32);
+            launchClassicRocket(rx, ry, 0.96);
+          }, 2500);
         }
 
         function startIronFlowerShow() {
@@ -2095,7 +2635,7 @@
             const burstY = treeGroup.position.y + EXPLODE_Y * treeGroup.scale.x;
             triggerPeakRings(treeGroup.position.x, burstY, 0, 0.92);
             emitTopIronWaterfall(treeGroup.position.x, burstY, 0);
-          }, 1200));
+          }, 1750));
 
           // 第 3 幕（3.7s）：整棵完整圣诞树自上而下倾泻成型！单个璀璨金光点自下而上环绕树身冲顶
           scheduledTimers.push(setTimeout(() => {
@@ -2105,7 +2645,7 @@
             ornMat.uniforms.uCascadeT.value = 1.1;
             ascendOrb.visible = true;
             targetAurora = 0.0;
-          }, 3700));
+          }, 5050));
 
           // 第 4 幕（5.6s）：单光点冲抵树顶，精致五角星柔和绽放 + 极光全亮 + 3D 烟花交响 + 夜空发光大字
           scheduledTimers.push(setTimeout(() => {
@@ -2131,7 +2671,7 @@
             cinemaTitle.setAttribute('aria-hidden', 'false');
             writeSubtitleSequence();
             launchFireworkShow();
-          }, 5600));
+          }, 8650));
 
           // 第 5 幕（7.6s）：优雅落位，3D 圣诞树平滑让位持续自转，祝福方框无遮挡弹出
           scheduledTimers.push(setTimeout(() => {
@@ -2142,7 +2682,7 @@
             cardWrapper.setAttribute('aria-hidden', 'false');
             writeBlessingCardSequence();
             startAmbientFireworks();
-          }, 7600));
+          }, 11200));
         }
 
         /* ---------- K. 全屏滑动与 3D 拨转交互 ---------- */
@@ -2153,7 +2693,7 @@
         let totalDragDist = 0;
 
         function isInteractiveControl(target) {
-          return Boolean(target && target.closest('button, .music-btn'));
+          return Boolean(target && target.closest('button, input, textarea, .music-btn, .settings-btn, .settings-modal'));
         }
 
         window.addEventListener('pointerdown', (e) => {
@@ -2200,10 +2740,8 @@
           targetPageOffsetX = 0;
           targetPageOffsetY = 0;
 
-          if (showPhase === 'settled' && e && totalDragDist < 10 && !e.target.closest('.card-container, button')) {
-            const nx = (e.clientX / window.innerWidth) * 2 - 1;
-            const ny = -(e.clientY / window.innerHeight) * 2 + 1;
-            emit3DFirework(nx * 6.5, ny * 3.8 + 1.2, -2.5, 1.05);
+          if (showPhase === 'settled' && e && totalDragDist < 10 && !e.target.closest('.card-container, button, .settings-modal')) {
+            createClassicBurst(e.clientX, e.clientY, 1.08);
           }
         }
 
@@ -2232,10 +2770,122 @@
           startIronFlowerShow();
         });
 
+        /* ---------- M. 自定义设置面板与专属链接导出复制 ---------- */
+        const settingsBtn = document.getElementById('settingsBtn');
+        const settingsModal = document.getElementById('settingsModal');
+        const settingsCloseBtn = document.getElementById('settingsCloseBtn');
+        const inputTo = document.getElementById('inputTo');
+        const inputMsg = document.getElementById('inputMsg');
+        const inputFrom = document.getElementById('inputFrom');
+        const generatedUrlBox = document.getElementById('generatedUrlBox');
+        const applySettingsBtn = document.getElementById('applySettingsBtn');
+        const copyLinkBtn = document.getElementById('copyLinkBtn');
+        const toastMsg = document.getElementById('toastMsg');
+        let toastTimer = null;
+
+        function showToast(text) {
+          toastMsg.textContent = text;
+          toastMsg.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toastMsg.classList.remove('show'), 2600);
+        }
+
+        function buildShareUrl() {
+          const toVal = inputTo.value.trim() || BLESSING_CONFIG.to;
+          const msgVal = inputMsg.value.trim() || BLESSING_CONFIG.message;
+          const rawFrom = inputFrom.value.trim().replace(/^——\s*/, '') || BLESSING_CONFIG.from.replace(/^——\s*/, '');
+          const base = window.location.origin && window.location.origin !== 'null'
+            ? (window.location.origin + window.location.pathname)
+            : window.location.href.split('?')[0];
+          const params = new URLSearchParams();
+          params.set('to', toVal);
+          params.set('msg', msgVal);
+          params.set('from', rawFrom);
+          return base + '?' + params.toString();
+        }
+
+        function openSettingsModal() {
+          inputTo.value = BLESSING_CONFIG.to;
+          inputMsg.value = BLESSING_CONFIG.message;
+          inputFrom.value = BLESSING_CONFIG.from.replace(/^——\s*/, '');
+          generatedUrlBox.classList.remove('visible');
+          settingsModal.classList.add('open');
+        }
+
+        function closeSettingsModal() {
+          settingsModal.classList.remove('open');
+        }
+
+        settingsBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openSettingsModal();
+        });
+
+        settingsCloseBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeSettingsModal();
+        });
+
+        settingsModal.addEventListener('click', (e) => {
+          if (e.target === settingsModal) closeSettingsModal();
+        });
+
+        applySettingsBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          applyConfigValues(inputTo.value, inputMsg.value, inputFrom.value);
+          const shareUrl = buildShareUrl();
+          try { window.history.replaceState(null, '', shareUrl); } catch (_) {}
+          closeSettingsModal();
+          if (showPhase === 'settled') {
+            cinemaSubEl.textContent = BLESSING_CONFIG.subtitle;
+            resetWrittenText();
+            cinemaSubEl.textContent = BLESSING_CONFIG.subtitle;
+            writeBlessingCardSequence();
+          } else if (showPhase !== 'idle') {
+            startIronFlowerShow();
+          }
+          showToast('专属祝福已更新 ✨');
+        });
+
+        copyLinkBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          applyConfigValues(inputTo.value, inputMsg.value, inputFrom.value);
+          const shareUrl = buildShareUrl();
+          try { window.history.replaceState(null, '', shareUrl); } catch (_) {}
+
+          generatedUrlBox.textContent = shareUrl;
+          generatedUrlBox.classList.add('visible');
+
+          const fallbackCopy = () => {
+            const ta = document.createElement('textarea');
+            ta.value = shareUrl;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+              showToast('专属链接已复制，发给 TA 即可打开专属界面 🎁');
+            } catch (_) {
+              showToast('专属链接已生成，请长按上方链接复制 🎁');
+            }
+            document.body.removeChild(ta);
+          };
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(() => {
+              showToast('专属链接已复制，发给 TA 即可打开专属界面 🎁');
+            }).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+
         window.addEventListener('resize', () => {
           camera.aspect = window.innerWidth / window.innerHeight;
           camera.updateProjectionMatrix();
           renderer.setSize(window.innerWidth, window.innerHeight);
+          resizeFireworkCanvas();
           computeLayoutTargets();
         });
 
@@ -2283,13 +2933,13 @@
           sceneStage.style.transform = `translate3d(${pageOffsetX.toFixed(2)}px, ${pageOffsetY.toFixed(2)}px, 0)`;
 
           if (!isDraggingPage && (showPhase === 'ironflower' || showPhase === 'ascend' || showPhase === 'finale' || showPhase === 'settled')) {
-            const desired = showPhase === 'ascend' ? 0.015 : (showPhase === 'finale' ? 0.012 : AUTO_SPIN_SPEED);
+            const desired = showPhase === 'ascend' ? 0.009 : (showPhase === 'finale' ? 0.0075 : AUTO_SPIN_SPEED);
             treeAngularVel += (desired * autoSpinDir - treeAngularVel) * 0.035;
             treeGroup.rotation.y += treeAngularVel;
           }
 
           // 远景松林与山丘持续缓缓转动（“后面的树一直在动”）
-          forestGroup.rotation.y += 0.0016;
+          forestGroup.rotation.y += 0.0010;
 
           // 1. 初始待机：三颗流光光点（暖金、粉紫、冰蓝）贴近暗蓝雪原盘旋并投下宽大柔光光池
           if (showPhase === 'idle') {
@@ -2311,7 +2961,7 @@
 
           // 2. 第 1 幕：三颗光点从雪原起飞，高速三螺旋汇聚直冲树顶爆心 (EXPLODE_Y)
           if (showPhase === 'converge') {
-            const t = Math.min(1, elapsed / 1200);
+            const t = Math.min(1, elapsed / 1750);
             const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
             const r = (1 - eased) * 3.4 + (1 - t) * 0.2;
             const spin = t * t * Math.PI * 5.6;
@@ -2333,7 +2983,7 @@
 
           // 3. 第 2 幕：打铁花自上而下瀑布般倾泻展开形成完整 3D 圣诞树
           if (showPhase === 'ironflower') {
-            const cascadeT = Math.min(1.08, (elapsed / 2500) * 1.08);
+            const cascadeT = Math.min(1.08, (elapsed / 3300) * 1.08);
             treeMat.uniforms.uCascadeT.value = cascadeT;
             ornMat.uniforms.uCascadeT.value = cascadeT;
             ringMat.uniforms.uExpand.value = Math.max(0, Math.min(1, (cascadeT - 0.56) / 0.42));
@@ -2370,7 +3020,7 @@
 
           // 4. 第 3 幕：单光点自下而上环绕树身螺旋直冲树顶，实时织出金色丝带
           if (showPhase === 'ascend') {
-            const t = Math.min(1, elapsed / 1900);
+            const t = Math.min(1, elapsed / 3600);
             const climb = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
             treeMat.uniforms.uAscendT.value = climb;
             ribbonMat.uniforms.uAscendT.value = climb;
@@ -2400,12 +3050,12 @@
           const snowBoostTarget = targetAurora > 0.5 ? 1.0 : 0.0;
           snowMat.uniforms.uSnowBoost.value += (snowBoostTarget - snowMat.uniforms.uSnowBoost.value) * 0.025;
           const curSnowBoost = snowMat.uniforms.uSnowBoost.value;
-          const fallSpeedMult = 1.0 + curSnowBoost * 0.95;
+          const fallSpeedMult = 1.0 + curSnowBoost * 0.25;
 
           const sAttr = snowGeo.attributes.position;
           for (let i = 0; i < snowCount; i++) {
             snowPos[i * 3 + 1] -= snowSpeed[i] * fallSpeedMult;
-            snowPos[i * 3] += Math.sin(timeSec * 1.1 + i) * (0.004 + curSnowBoost * 0.009) - curSnowBoost * 0.005;
+            snowPos[i * 3] += Math.sin(timeSec * 0.8 + i) * (0.003 + curSnowBoost * 0.004) - curSnowBoost * 0.002;
             if (snowPos[i * 3 + 1] < -9.5) {
               snowPos[i * 3 + 1] = 9.5;
               snowPos[i * 3] = (Math.random() - 0.5) * 30;
@@ -2452,6 +3102,7 @@
           }
 
           renderer.render(scene, camera);
+          renderClassicFireworks();
         }
 
         requestAnimationFrame(animate);
